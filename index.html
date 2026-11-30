@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusFest Growth Center — Attendee Growth</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><path d='M8 22l5-7 4 4 7-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside class="nav">
+    <div class="brand"><div class="logo">CF</div><div><b>Growth Center</b><small>CampusFest · Attendee track</small></div></div>
+    <nav id="navlinks">
+      <a href="#overview" data-page="overview"><span>◎</span>Command center</a>
+      <a href="#funnel" data-page="funnel"><span>▽</span>Funnel &amp; diagnosis</a>
+      <a href="#campaigns" data-page="campaigns"><span>▤</span>Campaigns</a>
+      <a href="#tasks" data-page="tasks"><span>☑</span>Tasks</a>
+      <a href="#experiments" data-page="experiments"><span>⚗</span>Experiments</a>
+      <a href="#planner" data-page="planner"><span>⚖</span>Planner &amp; rules</a>
+      <a href="#data" data-page="data"><span>⛁</span>Data &amp; quality</a>
+    </nav>
+    <div class="nav-foot">
+      <div id="saveState" class="muted small">Loading…</div>
+      <div class="muted small">All source records are synthetic. Simulated fields are tagged <span class="sim">sim</span>.</div>
+    </div>
+  </aside>
+  <main>
+    <header class="top">
+      <div class="asof">
+        <label for="asOf">As of (end of day, IST)</label>
+        <input type="date" id="asOf">
+        <div class="quick" id="quickDates"></div>
+      </div>
+      <div class="top-right">
+        <span id="targetBadge" class="badge"></span>
+        <span id="phaseBadge" class="badge"></span>
+        <button id="toggleChat" class="btn primary">✦ Growth Copilot</button>
+      </div>
+    </header>
+    <section id="page"></section>
+  </main>
+  <aside id="chat" class="chat">
+    <div class="chat-head">
+      <div><b>✦ Growth Copilot</b><div id="aiStatus" class="muted small">checking AI provider…</div></div>
+      <div class="chat-actions"><button class="icon" id="chatEval" title="Run copilot self-test against live ground truth">🧪</button><button class="icon" id="chatSettings" title="AI settings">⚙</button><button class="icon" id="chatClear" title="Clear conversation">⟲</button><button class="icon" id="chatClose" title="Close">✕</button></div>
+    </div>
+    <div id="chatLog" class="chat-log"></div>
+    <div id="chatSuggest" class="chips"></div>
+    <form id="chatForm" class="chat-form"><textarea id="chatInput" rows="2" placeholder="Ask about campaigns, funnel, budget, tasks… (Enter to send)"></textarea><button class="btn primary" id="chatSend">Send</button></form>
+  </aside>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card" id="modalCard"></div></div>
+<div id="toast" class="toast hidden"></div>
+<script>
+// Watchdog: if the app has not started after 6 s, explain why instead of showing a blank page.
+setTimeout(function () { if (window.__GC_STARTED) return; var f = location.protocol === 'file:';
+  var p = document.getElementById('page'); if (!p) return;
+  p.innerHTML = '<div class="card" style="max-width:720px"><h2>The app could not start</h2>' + (f
+    ? '<p>This page was opened directly from disk (<code>file://</code>). Browsers block its code and data files in that mode.</p><p><b>Fix (pick one):</b></p><ol><li>Open <b>CampusFest-Growth-Center.html</b> (the single-file version in the same folder): it works by double-click.</li><li>Or run a local server in this folder, e.g. <code>python3 -m http.server 8000</code>, then open <code>http://localhost:8000</code>.</li><li>Or deploy to Vercel (README §2).</li></ol>'
+    : '<p>Something blocked the scripts or the data file. Open the browser console for details, then reload. If this is a sandboxed preview, try the deployed Vercel link or the single-file version.</p>') + '</div>';
+  var s = document.getElementById('saveState'); if (s) s.textContent = 'Not started';
+}, 6000);
+</script>
+<script src="config.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/xlsx.mini.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
